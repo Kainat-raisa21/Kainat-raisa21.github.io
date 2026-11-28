@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kainat Raisa Hossain — AI Product Engineer</title>
+<meta name="description" content="Kainat Raisa Hossain turns messy, rule-heavy real-world work into agentic AI systems people can trust. AI Product Engineer, systems architect and researcher.">
+<meta property="og:title" content="Kainat Raisa Hossain — AI Product Engineer">
+<meta property="og:description" content="From real-world mess to trustworthy AI systems: creditors’ rights automation, legal AI, multi-agent research.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#28292B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234A3D4F'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23E2E2E2' font-family='Georgia,serif' font-style='italic'>k</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Palette (from your swatches) ---------- */
+:root{
+  --graphite:#28292B;
+  --plum:#4A3D4F;
+  --plum-soft:rgba(74,61,79,.32);
+  --mauve:#8C7F8E;
+  --mauve-hi:#C4B6C6;
+  --ash:#A9ABAA;
+  --mist:#E2E2E2;
+  --line:rgba(169,171,170,.16);
+  --sans:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--graphite);scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--graphite);color:var(--mist);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mauve-hi);outline-offset:3px;border-radius:4px}
+::selection{background:var(--plum);color:var(--mist)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+section{padding-block:clamp(5rem,11vw,8.5rem)}
+.tinted{background:var(--plum-soft)}
+.h2{font-size:clamp(2.1rem,4.8vw,3.7rem);line-height:1.04;letter-spacing:-.028em;font-weight:650;margin:0 0 1.1rem;max-width:17ch;font-variation-settings:"opsz" 96}
+.intro{color:var(--ash);max-width:54ch;font-size:1.125rem}
+.h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.015em;font-weight:620;margin:0}
+
+/* Thought slots — the places for your own words */
+.thought{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.55;color:var(--mist);border-left:2px solid var(--mauve);padding:.2rem 0 .2rem 1.25rem;max-width:46ch}
+.thought cite{display:block;margin-top:.5rem;font-size:.95rem;color:var(--mauve-hi);font-style:normal;font-family:var(--sans)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.75rem 1.25rem;border-radius:999px;border:1px solid var(--mauve);background:transparent;color:var(--mist);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--plum);border-color:var(--plum)}
+.btn.solid{background:var(--mist);color:var(--graphite);border-color:var(--mist)}
+.btn.solid:hover{background:var(--mauve-hi);border-color:var(--mauve-hi)}
+.chip{display:inline-block;font-size:.85rem;padding:.3rem .75rem;border-radius:999px;border:1px solid var(--line);color:var(--ash)}
+
+/* ---------- Header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(40,41,43,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:rgba(40,41,43,.78);backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font-family:var(--serif);font-style:italic;font-size:1.3rem;text-decoration:none;color:var(--mist)}
+.top nav{display:flex;gap:1.6rem;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--ash)}
+.top nav a:hover{color:var(--mist)}
+.top nav a.cta{color:var(--mist);border-bottom:1px solid var(--mauve)}
+@media (max-width:720px){.top nav a:not(.cta){display:none}}
+
+/* ---------- Chapter rail ---------- */
+.rail{position:fixed;left:2rem;top:50%;transform:translateY(-50%);z-index:10;display:none;list-style:none;margin:0;padding:0}
+.rail a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ash);font-size:.82rem;padding:.32rem 0;opacity:.6;transition:opacity .25s,color .25s}
+.rail a::before{content:"";width:12px;height:1px;background:currentColor;transition:width .25s}
+.rail a.on{opacity:1;color:var(--mist)}
+.rail a.on::before{width:28px;background:var(--mauve-hi)}
+@media (min-width:1480px){.rail{display:block}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:calc(64px + 3rem);padding-bottom:4rem}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(2rem,4vw,4rem);align-items:center;width:100%}
+.name{font-size:clamp(3.1rem,7.6vw,6.6rem);line-height:.9;letter-spacing:-.045em;font-weight:760;margin:0 0 1.6rem;font-variation-settings:"opsz" 96}
+.name span{display:block;color:var(--mauve-hi);font-weight:300}
+.lede{font-size:clamp(1.25rem,2.1vw,1.55rem);line-height:1.35;max-width:26ch;margin-bottom:1.1rem}
+.role{color:var(--ash);max-width:40ch;margin-bottom:2rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+@media (max-width:1080px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
+
+.board{position:relative;border:1px solid var(--line);border-radius:16px;padding:22px;background-color:rgba(74,61,79,.14);background-image:radial-gradient(rgba(169,171,170,.16) 1px,transparent 1.3px);background-size:22px 22px}
+.board-inner{position:relative;height:400px}
+.frag{position:absolute;left:0;top:0;max-width:var(--frag-max,160px);padding:.45rem .72rem;border-radius:7px;border:1px solid transparent;font-size:.84rem;line-height:1.25;background:var(--plum);color:var(--mist);box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform 1s cubic-bezier(.75,0,.2,1),background-color .6s,color .6s,border-color .6s;will-change:transform}
+.frag.v2{background:var(--graphite);border-color:var(--mauve)}
+.frag.v3{background:var(--ash);color:var(--graphite)}
+.board.ordered .frag{background:var(--plum);color:var(--mist);border-color:rgba(196,182,198,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.lane-label{position:absolute;left:0;top:0;font-size:.85rem;font-weight:600;color:var(--mauve-hi);opacity:0;transition:opacity .4s}
+.board.ordered .lane-label{opacity:1;transition-delay:.8s}
+.links{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.links path{fill:none;stroke:var(--mauve);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .25s}
+.board.ordered .links path{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease 1s}
+.board.no-anim .frag,.board.no-anim .links path,.board.no-anim .lane-label{transition:none!important}
+.board-caption{margin-top:1rem;color:var(--ash);font-size:.95rem;min-height:1.6em}
+
+/* ---------- Method ---------- */
+.steps{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));border-top:1px solid var(--line);overflow-x:auto}
+.step{width:100%;text-align:left;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:1.1rem .5rem 1.1rem 0;cursor:pointer;color:var(--ash);transition:color .2s,border-color .2s}
+.step b{display:block;font-weight:400;font-size:.85rem;color:var(--mauve)}
+.step span{font-size:1.15rem;font-weight:600}
+.step:hover{color:var(--mist)}
+.step[aria-selected="true"]{color:var(--mist);border-top-color:var(--mauve-hi)}
+.step-panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;padding-top:2.2rem;min-height:11rem}
+.step-panel .say{font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.4;max-width:34ch}
+.step-panel h4{margin:0 0 .8rem;font-size:.95rem;font-weight:600;color:var(--ash)}
+.makes{display:flex;flex-wrap:wrap;gap:.5rem}
+.method-thought{margin-top:3.5rem}
+@media (max-width:760px){.step-panel{grid-template-columns:1fr;gap:1.5rem}}
+
+/* ---------- Systems (case files) ---------- */
+.cases{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(2rem,4vw,4rem);margin-top:3rem;align-items:start}
+.case-tabs{display:flex;flex-direction:column;gap:.25rem;position:sticky;top:96px}
+.case-tab{text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:.8rem 1rem;cursor:pointer;border-radius:0 8px 8px 0;transition:background .2s,border-color .2s}
+.case-tab strong{display:block;font-weight:600;font-size:1.02rem;color:var(--ash)}
+.case-tab small{font-size:.85rem;color:var(--mauve)}
+.case-tab:hover strong{color:var(--mist)}
+.case-tab[aria-selected="true"]{border-left-color:var(--mauve-hi);background:var(--plum-soft)}
+.case-tab[aria-selected="true"] strong{color:var(--mist)}
+.case-panel .where{color:var(--mauve-hi);margin:.4rem 0 2rem;font-size:.98rem}
+.case-panel dl{margin:0;display:grid;gap:1.6rem}
+.case-panel dt{font-size:.9rem;color:var(--mauve-hi);margin-bottom:.35rem;font-weight:600}
+.case-panel dd{margin:0;color:var(--ash);max-width:62ch}
+.case-panel dd.mess{color:var(--mist);font-size:1.2rem;line-height:1.45}
+.flow{display:grid;grid-template-columns:1fr 28px 1.15fr 28px 1fr;align-items:center;gap:.5rem;padding:1.4rem;border:1px solid var(--line);border-radius:12px;background-image:radial-gradient(rgba(169,171,170,.12) 1px,transparent 1.3px);background-size:20px 20px}
+.flow-col{display:flex;flex-direction:column;gap:.5rem}
+.flow-col h5{margin:0 0 .2rem;font-size:.8rem;font-weight:500;color:var(--ash)}
+.node{font-size:.86rem;line-height:1.3;padding:.5rem .7rem;border-radius:7px;border:1px solid var(--mauve);color:var(--mist)}
+.flow-col.core .node{background:var(--plum);border-color:rgba(196,182,198,.3)}
+.arrow{height:1px;background:var(--mauve);position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-left:6px solid var(--mauve);border-right:0}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.case-panel .thought{margin-top:2.2rem}
+@media (max-width:900px){
+  .cases{grid-template-columns:1fr}
+  .case-tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:.4rem}
+  .case-tab{border-left:0;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;min-width:180px}
+  .case-tab[aria-selected="true"]{border-bottom-color:var(--mauve-hi)}
+}
+@media (max-width:620px){
+  .flow{grid-template-columns:1fr}
+  .arrow{width:1px;height:22px;justify-self:center}
+  .arrow::after{right:auto;left:-3.5px;top:auto;bottom:-1px;border:4px solid transparent;border-top:6px solid var(--mauve);border-bottom:0}
+}
+
+/* ---------- Workbench (live GitHub) ---------- */
+.bench{margin-top:4.5rem}
+.bench-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}
+.bench-status{color:var(--ash);font-size:.92rem}
+.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.repos li{border-bottom:1px solid var(--line)}
+.repos a{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:1.5rem;align-items:baseline;padding:1rem 0;text-decoration:none}
+.repos a:hover .rname{color:var(--mauve-hi)}
+.rname{font-weight:600;transition:color .2s}
+.rdesc{color:var(--ash);font-size:.95rem}
+.rmeta{color:var(--mauve);font-size:.88rem;white-space:nowrap}
+@media (max-width:720px){.repos a{grid-template-columns:1fr;gap:.2rem}}
+
+/* ---------- Research ---------- */
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:4rem}
+.study + .study{padding-top:4rem;border-top:1px solid var(--line)}
+.study .kicker{color:var(--mauve-hi);font-size:.95rem;margin-bottom:.6rem}
+.study p.body{color:var(--ash);margin-top:1rem;max-width:50ch}
+.stats{display:flex;gap:2.5rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat{max-width:13rem}
+.stat strong{display:block;font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ash);font-size:.9rem}
+.study .links-row{margin-top:1.6rem;display:flex;gap:.75rem;flex-wrap:wrap}
+.demo{border:1px solid var(--line);border-radius:14px;padding:1.5rem;background:rgba(74,61,79,.18)}
+.demo svg{display:block;width:100%;height:auto}
+.demo .cap{color:var(--ash);font-size:.92rem;margin-top:1rem;min-height:3em}
+.dag-edge{stroke:var(--mauve);stroke-width:1.2;opacity:.6}
+.dag-node{fill:var(--graphite);stroke:var(--mauve-hi);stroke-width:1.2;transition:fill .3s}
+.dag-node.hit{fill:var(--plum)}
+.dag-label{fill:var(--ash);font-size:11px;font-family:var(--sans)}
+.q{font-size:1.05rem;margin-bottom:1rem}
+.q b{font-weight:600;color:var(--mauve-hi)}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:1.1rem}
+.mode button{background:none;border:0;border-radius:999px;padding:.45rem .9rem;font-size:.88rem;color:var(--ash);cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--mist);color:var(--graphite);font-weight:600}
+.snips{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.snips li{display:grid;grid-template-columns:4.5rem 1fr auto;gap:.8rem;align-items:center;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);transition:opacity .35s,border-color .35s}
+.snips .when{color:var(--mauve);font-size:.82rem}
+.snips p{font-size:.92rem}
+.snips .tag{font-size:.78rem;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--ash);white-space:nowrap}
+.snips li.out{opacity:.42}
+.snips li.in{border-color:var(--mauve-hi)}
+.snips li.in .tag{background:var(--mist);color:var(--graphite);border-color:var(--mist)}
+.answer{margin-top:1rem;font-size:1rem}
+.answer strong{font-weight:650}
+.answer em{color:var(--ash);font-style:normal;font-size:.9rem}
+.framework{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2rem;align-items:center;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line)}
+.framework .big{font-size:clamp(4rem,9vw,7rem);font-weight:760;line-height:.85;letter-spacing:-.05em;color:var(--mauve-hi);font-variant-numeric:tabular-nums}
+.framework p{color:var(--ash);max-width:48ch;margin-top:.4rem}
+@media (max-width:900px){.study,.framework{grid-template-columns:1fr}.study .demo{order:2}}
+
+/* ---------- Journey ---------- */
+.timeline{list-style:none;margin:3.5rem 0 0;padding:0 0 0 2.2rem;position:relative;--p:0}
+.timeline::before,.timeline::after{content:"";position:absolute;left:5px;top:8px;width:1px}
+.timeline::before{bottom:8px;background:var(--line)}
+.timeline::after{height:calc((100% - 16px) * var(--p));background:var(--mauve-hi)}
+.timeline li{position:relative;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding-bottom:2.3rem}
+.timeline li::before{content:"";position:absolute;left:calc(-2.2rem);top:7px;width:11px;height:11px;border-radius:50%;border:1px solid var(--mauve);background:var(--graphite);transition:background .3s,border-color .3s}
+.timeline li.on::before{background:var(--mist);border-color:var(--mist)}
+.timeline time{color:var(--mauve);font-size:.92rem;padding-top:.1rem}
+.timeline h3{margin:0;font-size:1.12rem;font-weight:600;color:var(--ash);transition:color .3s}
+.timeline li.on h3{color:var(--mist)}
+.timeline p{color:var(--ash);font-size:.97rem;max-width:58ch;margin-top:.2rem}
+.timeline li.now h3{font-size:1.3rem}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:.2rem}}
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:2.5rem}
+.wins div{border-top:1px solid var(--mauve);padding-top:1rem}
+.wins strong{display:block;font-weight:620;font-size:1.05rem;line-height:1.3}
+.wins span{color:var(--ash);font-size:.92rem}
+@media (max-width:900px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.wins{grid-template-columns:1fr}}
+
+/* ---------- Off the clock ---------- */
+.manifesto{font-size:clamp(2rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.03em;font-weight:650;max-width:20ch;margin:0 0 1.4rem}
+.manifesto + p{font-family:var(--serif);font-size:1.35rem;line-height:1.55;color:var(--ash);max-width:44ch}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:2rem;margin-top:4rem;align-items:start}
+.life h3{margin:0 0 .4rem;font-size:1.1rem;font-weight:620}
+.life p{color:var(--ash);font-size:.97rem}
+.riddle{border:1px solid var(--mauve);border-radius:14px;padding:1.4rem;background:var(--plum-soft)}
+.riddle .rq{font-family:var(--serif);font-size:1.2rem;line-height:1.45;color:var(--mist);margin:.3rem 0 1rem}
+.riddle .ra{color:var(--mauve-hi);font-weight:600;min-height:1.6em;margin-bottom:1rem}
+.riddle .row{display:flex;gap:.5rem;flex-wrap:wrap}
+.riddle .btn{padding:.5rem .95rem;font-size:.88rem}
+.also{margin-top:3rem;color:var(--ash);font-size:.98rem}
+@media (max-width:980px){.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.life{grid-template-columns:1fr}}
+
+/* ---------- Field notes ---------- */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);margin-top:3rem}
+.note{padding-top:1.2rem;border-top:1px solid var(--line)}
+.note .about{color:var(--mauve-hi);font-size:.9rem;margin-bottom:.8rem}
+.note blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.5}
+@media (max-width:860px){.notes{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+.contact .h2{max-width:14ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
+.clock{margin-top:3rem;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--ash)}
+footer{border-top:1px solid var(--line);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom,0px));color:var(--mauve);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#mess">Kainat Raisa</a>
+    <nav aria-label="Main">
+      <a href="#systems">Systems</a>
+      <a href="#research">Research</a>
+      <a href="#journey">Journey</a>
+      <a href="#person">Off the clock</a>
+      <a class="cta" href="#contact">Say hello</a>
+    </nav>
+  </div>
+</header>
+
+<ul class="rail" aria-label="Chapters">
+  <li><a href="#mess" data-for="mess">The mess</a></li>
+  <li><a href="#method" data-for="method">The method</a></li>
+  <li><a href="#systems" data-for="systems">The systems</a></li>
+  <li><a href="#research" data-for="research">The research</a></li>
+  <li><a href="#journey" data-for="journey">The journey</a></li>
+  <li><a href="#person" data-for="person">Off the clock</a></li>
+  <li><a href="#notes" data-for="notes">Field notes</a></li>
+  <li><a href="#contact" data-for="contact">Say hello</a></li>
+</ul>
+
+<main>
+
+<!-- ================= CHAPTER: THE MESS ================= -->
+<section id="mess" class="hero" data-chapter>
+  <div class="wrap">
+    <div>
+      <h1 class="name">Kainat Raisa <span>Hossain</span></h1>
+      <p class="lede">I take the messy, rule-heavy work real people do and turn it into AI systems they can trust.</p>
+      <p class="role">AI Product Engineer at CaseMax Plus, building agentic systems for creditors’ rights. Researcher on how multi-agent systems and retrieval fail. Based in Dhaka.</p>
+      <div class="hero-actions">
+        <button class="btn solid" id="untangle" aria-pressed="false">Untangle it</button>
+        <a class="btn" href="#systems">See the systems</a>
+      </div>
+    </div>
+    <div>
+      <div class="board" id="board" role="img" aria-label="Scattered pieces of a legal case, such as a notice of default, an SCRA check and a writ of possession, that rearrange into four ordered stages: take it in, check it, decide, act.">
+        <div class="board-inner" id="boardInner">
+          <svg class="links" id="links" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <p class="board-caption" id="boardCaption" aria-live="polite">What a legal workflow looks like on day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: THE METHOD ================= -->
+<section id="method" class="tinted" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">How a mess becomes a system</h2>
+    <p class="intro">The same five moves, whether the mess is a Texas foreclosure, a 4,000-document data room or a support inbox.</p>
+    <ol class="steps" role="tablist" aria-label="My method" id="steps"></ol>
+    <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"></div>
+
+    <!-- ✏️ THOUGHT SLOT: replace this with your own line about how you work -->
+    <blockquote class="thought method-thought">
+      The process map is the real spec. If I can’t draw it, no agent can run it.
+      <cite>Kainat</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: THE SYSTEMS ================= -->
+<section id="systems" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">Messes I’ve turned into systems</h2>
+    <p class="intro">Each one started with people stuck in paperwork, deadlines or doubt. Pick one to see what came in, what I built and what goes out.</p>
+
+    <div class="cases">
+      <div class="case-tabs" role="tablist" aria-label="Case files" id="caseTabs"></div>
+      <article class="case-panel" id="casePanel" role="tabpanel" tabindex="0"></article>
+    </div>
+
+    <div class="bench">
+      <div class="bench-head">
+        <h3 class="h3">Lately on my workbench</h3>
+        <p class="bench-status" id="benchStatus">From my GitHub, most recent first.</p>
+      </div>
+      <ul class="repos" id="repos"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: THE RESEARCH ================= -->
+<section id="research" class="tinted" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">I study why good systems still fail</h2>
+    <p class="intro">Building taught me where things break. Research lets me measure it.</p>
+
+    <div class="study">
+      <div>
+        <p class="kicker">Co-author, arXiv, May 2026</p>
+        <h3 class="h3">AgentCollabBench: when good agents make bad collaborators</h3>
+        <p class="body">A human-validated benchmark for multi-agent LLM systems across software engineering, DevOps and data engineering. It tracks instruction decay, false beliefs spreading between agents, context leakage and how long information survives across hops.</p>
+        <div class="stats">
+          <div class="stat"><strong data-count="900">0</strong><span>human-validated tasks</span></div>
+          <div class="stat"><strong>7–40%</strong><span>of information survival explained by team shape</span></div>
+        </div>
+        <div class="links-row"><a class="btn" href="https://arxiv.org/abs/2605.08647" target="_blank" rel="noopener">Read the paper</a></div>
+      </div>
+      <div class="demo">
+        <svg viewBox="0 0 420 190" id="dag" aria-hidden="true">
+          <line class="dag-edge" x1="40" y1="95" x2="150" y2="40"/>
+          <line class="dag-edge" x1="40" y1="95" x2="150" y2="150"/>
+          <line class="dag-edge" x1="150" y1="40" x2="270" y2="95"/>
+          <line class="dag-edge" x1="150" y1="150" x2="270" y2="95"/>
+          <line class="dag-edge" x1="270" y1="95" x2="380" y2="95"/>
+          <circle class="dag-node" data-n="a" cx="40" cy="95" r="14"/>
+          <circle class="dag-node" data-n="b" cx="150" cy="40" r="14"/>
+          <circle class="dag-node" data-n="c" cx="150" cy="150" r="14"/>
+          <circle class="dag-node" data-n="d" cx="270" cy="95" r="16"/>
+          <circle class="dag-node" data-n="e" cx="380" cy="95" r="14"/>
+          <text class="dag-label" x="40" y="128" text-anchor="middle">Brief</text>
+          <text class="dag-label" x="150" y="16" text-anchor="middle">Agent A</text>
+          <text class="dag-label" x="150" y="182" text-anchor="middle">Agent B</text>
+          <text class="dag-label" x="270" y="130" text-anchor="middle">Synthesis</text>
+          <text class="dag-label" x="380" y="128" text-anchor="middle">Output</text>
+          <circle id="dot1" r="5" cx="40" cy="95" fill="#E2E2E2" opacity="0"/>
+          <circle id="dot2" r="5" cx="40" cy="95" fill="#E2E2E2" opacity="0"/>
+        </svg>
+        <button class="btn" id="traceBtn" style="margin-top:1rem">Trace a message</button>
+        <p class="cap" id="dagCap" aria-live="polite">Send one fact through a small agent team and watch where it fades.</p>
+      </div>
+    </div>
+
+    <div class="study">
+      <div class="demo" id="admit">
+        <p class="q"><b>Question</b> Who runs Meghna Foods today?</p>
+        <div class="mode" role="group" aria-label="How retrieved facts are chosen">
+          <button data-mode="rel" aria-pressed="true">Rank by relevance</button>
+          <button data-mode="adm" aria-pressed="false">Check admissibility</button>
+        </div>
+        <ul class="snips">
+          <li data-k="sup"><span class="when">Mar 2021</span><p>Rahman is appointed CEO of Meghna Foods.</p><span class="tag"></span></li>
+          <li data-k="ok"><span class="when">Feb 2025</span><p>Chowdhury takes over as CEO after Rahman steps down.</p><span class="tag"></span></li>
+          <li data-k="ant"><span class="when">Nov 2024</span><p>The board will name a new CEO next quarter.</p><span class="tag"></span></li>
+        </ul>
+        <p class="answer" id="admitAnswer" aria-live="polite"></p>
+      </div>
+      <div>
+        <p class="kicker">Independent research, ongoing</p>
+        <h3 class="h3">AdmitBench: relevant isn’t the same as admissible</h3>
+        <p class="body">RAG systems often retrieve facts that match the question perfectly and are simply no longer true, or not true yet. AdmitBench measures statement-level temporal validity, and I’m building a retrieval framework that cuts supersession, anticipation and recency-bias errors.</p>
+        <p class="body">Try the switch on the left: same question, same documents, different answer.</p>
+      </div>
+    </div>
+
+    <div class="framework">
+      <div class="big" data-count="92">0</div>
+      <div>
+        <h3 class="h3">Questions to ask before an agent goes to production</h3>
+        <p>My open-source AI Agent System Design Framework separates architecture from orchestration, with diagrams. I also teach it to students building their first agent systems.</p>
+      </div>
+      <a class="btn" href="https://github.com/Kainat-raisa21/ai-agent-system-design-framework" target="_blank" rel="noopener">Open the framework</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: THE JOURNEY ================= -->
+<section id="journey" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">From websites to agent systems, in four years</h2>
+    <p class="intro">I trained as an educator, which is why I still design for the person on the other side of the screen.</p>
+
+    <!-- Edit, add or remove <li> items freely; the line fills as visitors scroll. -->
+    <ol class="timeline" id="timeline">
+      <li><time>2022</time><div><h3>Education, University of Dhaka</h3><p>BSc at the Institute of Education and Research. Learned how people learn, and how systems fail them.</p></div></li>
+      <li><time>Mar 2023</time><div><h3>Full-stack developer intern, Through Ltd</h3><p>Designed and built websites for real clients. First lesson: the brief is never the whole problem.</p></div></li>
+      <li><time>Aug 2023</time><div><h3>IT project manager, Through Ltd</h3><p>Helped shape a one-stop educational management system.</p></div></li>
+      <li><time>Nov 2023</time><div><h3>Data science intern, Markopolo.ai</h3><p>Scraping, annotation and brand analysis with NLP and LLMs for leading Bangladeshi brands.</p></div></li>
+      <li><time>Apr 2024</time><div><h3>Fellow, Fellowship.ai</h3><p>Built my first multi-agent app: real-estate search with CrewAI and Gemini.</p></div></li>
+      <li><time>Oct 2024</time><div><h3>Undergraduate AI researcher, BARTA</h3><p>Temporal reasoning in LLMs with Visualization-of-Thought prompting. The question that later became AdmitBench.</p></div></li>
+      <li><time>Dec 2024</time><div><h3>AskTuring.ai, intern to product analyst</h3><p>Led RAG architecture: Text-to-SQL, hybrid retrieval and a multi-agent title review pipeline. My first legal system.</p></div></li>
+      <li><time>Mar 2026</time><div><h3>Sales operations analyst, AI, Optimizely</h3><p>Found high-impact sales-ops problems and prototyped agent automations, including on Salesforce.</p></div></li>
+      <li class="now"><time>May 2026 – now</time><div><h3>AI Product Engineer, CaseMax Plus</h3><p>Architecting agentic systems for creditors’ rights: foreclosure, bankruptcy, eviction and litigation. Co-authored AgentCollabBench the same month.</p></div></li>
+    </ol>
+
+    <h3 class="h3" style="margin-top:3rem">Along the way</h3>
+    <div class="wins">
+      <div><strong>1st runner-up, VisionX 2025</strong><span>National AI innovation competition, with NyayBondhu, a multi-agent legal-intelligence system.</span></div>
+      <div><strong>Semifinalist, Entrepret 3.0</strong><span>National entrepreneurship competition, with NyayBondhu.</span></div>
+      <div><strong>arXiv co-author</strong><span>AgentCollabBench, a benchmark for multi-agent reliability.</span></div>
+      <div><strong>Open-source framework</strong><span>92-question production-readiness checklist for agentic AI.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: OFF THE CLOCK ================= -->
+<section id="person" class="tinted" data-chapter>
+  <div class="wrap">
+    <h2 class="manifesto">Strong, bold and disgustingly ambitious.</h2>
+    <p>A dreamer who reads constantly, writes sometimes and is almost always waiting on something in the oven.</p>
+
+    <div class="life">
+      <div>
+        <h3>Reader</h3>
+        <p>Favourite book: <i>And Then There Were None</i>. Every system has a culprit. I like finding it.</p>
+      </div>
+      <div>
+        <h3>Sometimes a writer</h3>
+        <!-- ✏️ Swap in a line of your own poetry or writing here -->
+        <p>Mostly poetry, mostly at night, mostly for myself. Occasionally for LinkedIn.</p>
+      </div>
+      <div>
+        <h3>Habitual baker</h3>
+        <p>The only system where I follow the spec exactly, because flour doesn’t accept edge cases.</p>
+      </div>
+      <div class="riddle" id="riddle">
+        <h3>Riddle of the day</h3>
+        <p class="rq" id="rq"></p>
+        <p class="ra" id="ra" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn" id="raBtn" aria-expanded="false">Reveal answer</button>
+          <button class="btn" id="rNext">Another riddle</button>
+        </div>
+      </div>
+    </div>
+    <p class="also">Also: learning the violin, drawing mandalas, and solving any puzzle left unattended.</p>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: FIELD NOTES ================= -->
+<section id="notes" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">Things I believe about building AI</h2>
+    <p class="intro">Short notes from the work. I add to these as I learn.</p>
+    <!-- ✏️ THOUGHT SLOTS: replace the three quotes below with your own. Copy a .note block to add more. -->
+    <div class="notes">
+      <div class="note">
+        <p class="about">On retrieval</p>
+        <blockquote>Most retrieval bugs I see are really time bugs. The answer was true once.</blockquote>
+      </div>
+      <div class="note">
+        <p class="about">On evaluation</p>
+        <blockquote>Outcome-only evals tell you a multi-agent system failed. They rarely tell you where.</blockquote>
+      </div>
+      <div class="note">
+        <p class="about">On domain experts</p>
+        <blockquote>The attorneys and title experts are the real benchmark. I build evals with them, not for them.</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER: SAY HELLO ================= -->
+<section id="contact" class="contact tinted" data-chapter>
+  <div class="wrap">
+    <h2 class="h2">Bring me your messiest workflow.</h2>
+    <p class="intro">I’m happy to talk agentic systems, legal and creditors’ rights automation, or research on evaluation and retrieval.</p>
+    <div class="contact-actions">
+      <button class="btn solid" id="copyEmail" data-email="kainatraisa@gmail.com">Copy my email</button>
+      <a class="btn" href="mailto:kainatraisa@gmail.com">Write an email</a>
+      <a class="btn" href="https://www.linkedin.com/in/kainat-raisa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Kainat-raisa21" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="sr" id="copyStatus" aria-live="polite"></p>
+    <p class="clock" id="clock"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Kainat Raisa Hossain</span>
+    <span>Dhaka, Bangladesh</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Method steps, case files (each has a "thought" slot), riddles and
+   fallback repos all live in these arrays.
+   ===================================================================== */
+
+const STEPS = [
+  { name:"Listen", say:"I sit with the people doing the work, attorneys, paralegals, title experts, until I can explain their day back to them.",
+    makes:["Expert sessions","Rules in their words","A shared glossary"] },
+  { name:"Map", say:"Every path gets drawn, including the ugly ones: the deceased borrower, the rescinded sale, the bankruptcy filed the night before.",
+    makes:["State-by-state process flows","Decision branches","Edge-case appendix"] },
+  { name:"Define", say:"Rules become small, named, reusable blocks like document.generate, with variants passed as parameters instead of copies.",
+    makes:["Block library","Block specs","Rules in system terms"] },
+  { name:"Orchestrate", say:"Blocks and agents are wired into a flow that knows its state, its deadlines and when to stop and ask a human.",
+    makes:["Orchestration flows","Agent architecture","Human checkpoints"] },
+  { name:"Prove", say:"Nothing ships on vibes. I build benchmarks with domain experts and measure exactly where the system breaks.",
+    makes:["Expert-reviewed ground truth","Eval suites","Failure metrics"] }
+];
+
+const CASES = [
+  { name:"Creditors’ rights automation", where:"CaseMax Plus, 2026 – now",
+    mess:"Foreclosure, bankruptcy, eviction and litigation run on hundreds of state-specific steps, deadlines and documents, most of it living in attorneys’ heads and paralegals’ checklists.",
+    who:"Creditors’ rights attorneys, paralegals and case managers across U.S. states.",
+    flow:{ in:["Case files","Court and county records","Servicer data"], core:["Process maps per state","Reusable block library","Orchestrator with human checkpoints"], out:["The right next step, on time","Filed documents","A full audit trail"] },
+    part:"I run the sessions with subject-matter experts, map judicial and non-judicial paths branch by branch, define the block library and design the orchestration that runs it.",
+    tags:["Process orchestration","Workflow state","Compliance-aware automation","Human-in-the-loop"],
+    thought:"A workflow that only handles the happy path isn’t automation. It’s a demo." /* ✏️ your words */ },
+
+  { name:"Title and assignment verification", where:"CaseMax Plus, 2026 – now",
+    mess:"A property’s ownership history is scattered across scanned deeds, mortgages and assignments. One missing link can stall a case for months.",
+    who:"Title reviewers and foreclosure attorneys.",
+    flow:{ in:["Scanned title documents","Document-extraction output"], core:["Chain-of-title agent","Assignment verification","Industry compliance rules"], out:["Breaks flagged with evidence","Reviewer sign-off"] },
+    part:"Designed the verification agent architecture on top of automated extraction pipelines, and I’m building its evaluation system and benchmark with title experts.",
+    tags:["Document intelligence","Agent architecture","Evaluation"],
+    thought:"In title work the agent’s job isn’t to sound confident. It’s to show its evidence." },
+
+  { name:"MergerDesk", where:"Personal project, M&A due diligence",
+    mess:"Due diligence means thousands of documents in a data room, specialists who each need a different slice, and a deal clock that never stops.",
+    who:"Deal lead attorneys and the specialists they assign.",
+    flow:{ in:["Virtual data room","Documents as they arrive"], core:["Document checker","7 specialist agents: IP, litigation, tax, compliance and more","Contradiction checks"], out:["Flags routed to specialists","A memo that updates itself"] },
+    part:"Designed and built it end to end. The system flags which specialties a deal needs; the deal lead stays in charge of who reviews what.",
+    tags:["LangGraph","Groq","Pydantic","SQLite","Streamlit"],
+    link:"https://github.com/Kainat-raisa21/mergerdesk",
+    thought:"The attorney decides. The system’s job is to make that decision easy." },
+
+  { name:"Jurisdicta", where:"Founder, legal tech for Bangladesh (born as NyayBondhu)",
+    mess:"Lawyers in Bangladesh research, draft and track cases largely by hand, and most citizens can’t easily read the law that applies to them.",
+    who:"Lawyers and law firms in Bangladesh first.",
+    flow:{ in:["Statutes and case law","Client documents","Scans, through OCR"], core:["Legal research chat (RAG)","Document analysis","Drafting engine"], out:["Answers with sources","Ready-to-edit drafts","Cases, docket and calendar"] },
+    part:"Founded it, scoped the MVP and built it with a small team. 1st runner-up at VisionX 2025 and semifinalist at Entrepret 3.0.",
+    tags:["RAG","Multi-agent","OCR","Product strategy"],
+    thought:"Good legal help shouldn’t depend on which firm you can afford." },
+
+  { name:"Support ticket triage", where:"Open project",
+    mess:"Bugs, billing questions and angry customers land in one inbox. The urgent ones drown under the easy ones.",
+    who:"Support teams in any domain.",
+    flow:{ in:["Incoming tickets"], core:["Classification and priority graph","Routing rules"], out:["A routed, prioritised queue","An evaluation report"] },
+    part:"Built a domain-agnostic triage graph, evaluated it on real and synthetic datasets, and documented it as a case study with a public demo.",
+    tags:["LangGraph","Groq","Pydantic","SQLite"],
+    thought:"Triage is a routing problem wearing a classification costume." }
+];
+
+const RIDDLES = [
+  ["I have cities but no houses, forests but no trees, and water but no fish. What am I?","A map."],
+  ["The more you take, the more you leave behind. What are they?","Footsteps."],
+  ["What has keys but can’t open a single lock?","A piano."],
+  ["What gets wetter the more it dries?","A towel."],
+  ["What comes once in a minute, twice in a moment, but never in a thousand years?","The letter M."],
+  ["What can you catch but never throw?","A cold."],
+  ["What has a head and a tail but no body?","A coin."]
+];
+
+const FALLBACK_REPOS = [
+  { name:"mergerdesk", description:"Modular M&A due-diligence platform with specialist legal-reasoning agents.", language:"Python", html_url:"https://github.com/Kainat-raisa21/mergerdesk" },
+  { name:"ai-agent-system-design-framework", description:"A 92-question production-readiness framework for agentic AI systems.", language:null, html_url:"https://github.com/Kainat-raisa21/ai-agent-system-design-framework" }
+];
+const GITHUB_USER = "Kainat-raisa21";
+
+/* ===================================================================== */
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---------- 1. Hero: the mess becomes a system ---------- */
+(function hero(){
+  const FRAGS = [
+    ["4,000-page data room",0],["scanned deed, half legible",0],["notice of default",0],
+    ["missing assignment in the chain",1],["SCRA military check",1],["is there a bankruptcy stay?",1],
+    ["judicial or non-judicial?",2],["deceased borrower path",2],["two clauses that disagree",2],
+    ["file the petition",3],["writ of possession",3],["memo for the deal lead",3]
+  ];
+  const LANES = ["Take it in","Check it","Decide","Act"];
+  const LINKS = [[0,3],[1,4],[2,5],[0,4],[3,6],[4,7],[5,8],[5,6],[6,9],[7,10],[8,11],[8,9]];
+  const board = $("#board"), inner = $("#boardInner"), svg = $("#links");
+  const btn = $("#untangle"), cap = $("#boardCaption");
+  const els = FRAGS.map(([t],i) => {
+    const d = document.createElement("div");
+    d.className = "frag " + (["","v2","v3"][i % 3]);
+    d.textContent = t;
+    inner.appendChild(d);
+    return d;
+  });
+  const labels = LANES.map(t => { const l = document.createElement("div"); l.className = "lane-label"; l.textContent = t; inner.appendChild(l); return l; });
+
+  function seeded(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  let ordered = false, pos = null;
+
+  function layout(){
+    const W = inner.clientWidth, wide = W >= 520;
+    const colW = W / 4;
+    board.style.setProperty("--frag-max", (wide ? Math.min(170, colW - 20) : Math.min(210, W * .62)) + "px");
+    const size = els.map(e => ({ w:e.offsetWidth, h:e.offsetHeight }));
+    const ord = [], lab = [];
+    let H = 0;
+    if (wide){
+      for (let lane = 0; lane < 4; lane++){
+        lab[lane] = { x: lane * colW, y: 0 };
+        let y = 38;
+        FRAGS.forEach(([,l],i) => { if (l === lane){ ord[i] = { x: lane * colW, y }; y += size[i].h + 26; } });
+        H = Math.max(H, y);
+      }
+      H = Math.max(H + 6, 300);
+    } else {
+      let y = 0;
+      for (let lane = 0; lane < 4; lane++){
+        lab[lane] = { x: 0, y }; y += 28;
+        let x = 0, rowH = 0;
+        FRAGS.forEach(([,l],i) => {
+          if (l !== lane) return;
+          if (x + size[i].w > W){ x = 0; y += rowH + 8; rowH = 0; }
+          ord[i] = { x, y }; x += size[i].w + 8; rowH = Math.max(rowH, size[i].h);
+        });
+        y += rowH + 22;
+      }
+      H = y;
+    }
+    inner.style.height = H + "px";
+    const rnd = seeded(11);
+    const messy = size.map(s => ({ x: rnd() * Math.max(0, W - s.w), y: rnd() * Math.max(0, H - s.h), r: rnd() * 26 - 13 }));
+    pos = { ord, messy, size, lab, wide, W, H };
+    drawLinks();
+    apply();
+  }
+
+  function drawLinks(){
+    const { ord, size, wide, W, H } = pos;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.style.display = wide ? "" : "none";
+    svg.innerHTML = LINKS.map(([a,b]) => {
+      const x1 = ord[a].x + size[a].w, y1 = ord[a].y + size[a].h / 2;
+      const x2 = ord[b].x, y2 = ord[b].y + size[b].h / 2, mx = (x1 + x2) / 2;
+      return `<path pathLength="1" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+    }).join("");
+  }
+
+  function apply(){
+    els.forEach((e,i) => {
+      const p = ordered ? { ...pos.ord[i], r: 0 } : pos.messy[i];
+      e.style.transitionDelay = (ordered ? i * 45 : (11 - i) * 25) + "ms";
+      e.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`;
+    });
+    labels.forEach((l,i) => l.style.transform = `translate(${pos.lab[i].x}px,${pos.lab[i].y}px)`);
+    board.classList.toggle("ordered", ordered);
+    btn.textContent = ordered ? "Show the mess" : "Untangle it";
+    btn.setAttribute("aria-pressed", String(ordered));
+    cap.textContent = ordered
+      ? "Same pieces, now a system: every one has a place and a next step."
+      : "What a legal workflow looks like on day one.";
+  }
+
+  btn.addEventListener("click", () => { ordered = !ordered; apply(); });
+  let rt;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { board.classList.add("no-anim"); layout(); requestAnimationFrame(() => requestAnimationFrame(() => board.classList.remove("no-anim"))); }, 120);
+  });
+  board.classList.add("no-anim");
+  layout();
+  requestAnimationFrame(() => board.classList.remove("no-anim"));
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(() => {
+    board.classList.add("no-anim"); layout();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      board.classList.remove("no-anim");
+      if (!reduceMotion) setTimeout(() => { if (!ordered){ ordered = true; apply(); } }, 1500);
+    }));
+  });
+})();
+
+/* ---------- 2. Method steps ---------- */
+(function method(){
+  const list = $("#steps"), panel = $("#stepPanel");
+  STEPS.forEach((s,i) => {
+    const li = document.createElement("li");
+    li.setAttribute("role","presentation");
+    li.innerHTML = `<button class="step" role="tab" id="step-${i}" aria-controls="stepPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><b>${i+1}</b><span>${s.name}</span></button>`;
+    list.appendChild(li);
+  });
+  const tabs = $$(".step", list);
+  function show(i, focus){
+    tabs.forEach((t,j) => { t.setAttribute("aria-selected", String(i===j)); t.tabIndex = i===j ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    const s = STEPS[i];
+    panel.setAttribute("aria-labelledby", "step-" + i);
+    panel.innerHTML = `<p class="say">${s.say}</p><div><h4>What comes out of it</h4><div class="makes">${s.makes.map(m => `<span class="chip">${m}</span>`).join("")}</div></div>`;
+  }
+  tabs.forEach((t,i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") show((i+1) % tabs.length, true);
+      if (e.key === "ArrowLeft") show((i-1+tabs.length) % tabs.length, true);
+    });
+  });
+  show(0);
+})();
+
+/* ---------- 3. Case files ---------- */
+(function cases(){
+  const tabsEl = $("#caseTabs"), panel = $("#casePanel");
+  CASES.forEach((c,i) => {
+    const b = document.createElement("button");
+    b.className = "case-tab"; b.setAttribute("role","tab"); b.id = "case-" + i;
+    b.setAttribute("aria-controls","casePanel");
+    b.innerHTML = `<strong>${c.name}</strong><small>${c.where.split(",")[0]}</small>`;
+    tabsEl.appendChild(b);
+  });
+  const tabs = $$(".case-tab", tabsEl);
+  const col = (title, items, cls="") => `<div class="flow-col ${cls}"><h5>${title}</h5>${items.map(n => `<div class="node">${n}</div>`).join("")}</div>`;
+  function show(i, focus){
+    tabs.forEach((t,j) => { t.setAttribute("aria-selected", String(i===j)); t.tabIndex = i===j ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    const c = CASES[i];
+    panel.setAttribute("aria-labelledby", "case-" + i);
+    panel.innerHTML = `
+      <h3 class="h3">${c.name}</h3>
+      <p class="where">${c.where}</p>
+      <dl>
+        <div><dt>The mess</dt><dd class="mess">${c.mess}</dd></div>
+        <div><dt>Who it’s for</dt><dd>${c.who}</dd></div>
+        <div><dt>The system</dt><dd style="max-width:none">
+          <div class="flow">${col("Comes in", c.flow.in)}<span class="arrow" aria-hidden="true"></span>${col("The system", c.flow.core, "core")}<span class="arrow" aria-hidden="true"></span>${col("Goes out", c.flow.out)}</div>
+        </dd></div>
+        <div><dt>My part</dt><dd>${c.part}</dd></div>
+        <div><dd class="tags">${c.tags.map(t => `<span class="chip">${t}</span>`).join("")}${c.link ? `<a class="chip" href="${c.link}" target="_blank" rel="noopener" style="color:var(--mist);border-color:var(--mauve)">View the code</a>` : ""}</dd></div>
+      </dl>
+      ${c.thought ? `<blockquote class="thought">${c.thought}<cite>Kainat</cite></blockquote>` : ""}`;
+  }
+  tabs.forEach((t,i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", e => {
+      const next = ["ArrowDown","ArrowRight"].includes(e.key) ? 1 : ["ArrowUp","ArrowLeft"].includes(e.key) ? -1 : 0;
+      if (next){ e.preventDefault(); show((i + next + tabs.length) % tabs.length, true); }
+    });
+  });
+  show(0);
+})();
+
+/* ---------- 4. Live GitHub workbench ---------- */
+(function bench(){
+  const list = $("#repos"), status = $("#benchStatus");
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric:"auto" });
+  const ago = iso => {
+    const days = Math.round((new Date(iso) - Date.now()) / 86400000);
+    if (Math.abs(days) < 30) return rtf.format(days, "day");
+    const months = Math.round(days / 30);
+    return Math.abs(months) < 12 ? rtf.format(months, "month") : rtf.format(Math.round(days / 365), "year");
+  };
+  const pretty = n => { const s = n.replace(/[-_]+/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[ch]));
+  function render(repos, live){
+    list.innerHTML = repos.map(r => `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener">
+      <span class="rname">${esc(pretty(r.name))}</span>
+      <span class="rdesc">${esc(r.description || "Description coming soon.")}</span>
+      <span class="rmeta">${[r.language, live && r.pushed_at ? "updated " + ago(r.pushed_at) : null].filter(Boolean).map(esc).join(", ")}</span>
+    </a></li>`).join("");
+  }
+  /* Published pages can't call GitHub live, so this is a snapshot of recent repos (Nov 2026). */
+  const SNAPSHOT = [
+    { name:"Jurisdicta", description:"Legal tech for lawyers and law firms in Bangladesh.", language:"HTML", html_url:"https://github.com/Kainat-raisa21/Jurisdicta", pushed_at:"2026-10-27T06:48:59Z" },
+    { name:"mergerdesk", description:"AI-powered M&A due diligence platform.", language:"Python", html_url:"https://github.com/Kainat-raisa21/mergerdesk", pushed_at:"2026-08-25T07:34:04Z" },
+    { name:"ai-agent-system-design-framework", description:"A 92-question production-readiness framework for agentic AI systems.", language:null, html_url:"https://github.com/Kainat-raisa21/ai-agent-system-design-framework", pushed_at:"2026-08-21T12:18:01Z" }
+  ];
+  render(SNAPSHOT.length ? SNAPSHOT : FALLBACK_REPOS, SNAPSHOT.length > 0);
+  status.textContent = "From my GitHub, most recent first.";
+})();
+
+/* ---------- 5. Count-up numbers ---------- */
+(function counters(){
+  const els = $$("[data-count]");
+  const run = el => {
+    const end = +el.dataset.count;
+    if (reduceMotion){ el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1300;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  if (!("IntersectionObserver" in window)){ els.forEach(e => e.textContent = e.dataset.count); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ run(e.target); io.unobserve(e.target); } }), { threshold:.6 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ---------- 6. AgentCollabBench trace ---------- */
+(function dag(){
+  const btn = $("#traceBtn"), cap = $("#dagCap");
+  const d1 = $("#dot1"), d2 = $("#dot2");
+  const P = { a:[40,95], b:[150,40], c:[150,150], d:[270,95], e:[380,95] };
+  const node = n => $(`.dag-node[data-n="${n}"]`);
+  const lerp = (p, q, k) => [p[0] + (q[0]-p[0]) * k, p[1] + (q[1]-p[1]) * k];
+  const set = (dot, xy, op, r) => { dot.setAttribute("cx", xy[0]); dot.setAttribute("cy", xy[1]); dot.setAttribute("opacity", op); dot.setAttribute("r", r); };
+  const end = () => {
+    set(d1, P.e, .3, 3.5); set(d2, P.e, 0, 5);
+    $$(".dag-node").forEach(n => n.classList.add("hit"));
+    cap.textContent = "The fact survived both agents, then thinned out where their work merged. That synthesis bottleneck is invisible if you only grade the final output.";
+    btn.disabled = false; btn.textContent = "Trace it again";
+  };
+  btn.addEventListener("click", () => {
+    btn.disabled = true;
+    $$(".dag-node").forEach(n => n.classList.remove("hit"));
+    cap.textContent = "Tracing…";
+    if (reduceMotion) return end();
+    const t0 = performance.now(), dur = 2600;
+    node("a").classList.add("hit");
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / dur);
+      if (k < .35){ const s = k / .35; set(d1, lerp(P.a,P.b,s), 1, 5); set(d2, lerp(P.a,P.c,s), 1, 5); }
+      else if (k < .7){ node("b").classList.add("hit"); node("c").classList.add("hit"); const s = (k-.35)/.35; set(d1, lerp(P.b,P.d,s), 1, 5); set(d2, lerp(P.c,P.d,s), 1, 5); }
+      else { node("d").classList.add("hit"); const s = (k-.7)/.3; set(d1, lerp(P.d,P.e,s), 1 - .7*s, 5 - 1.5*s); set(d2, P.d, 0, 5); }
+      k < 1 ? requestAnimationFrame(tick) : end();
+    };
+    requestAnimationFrame(tick);
+  });
+})();
+
+/* ---------- 7. AdmitBench switch ---------- */
+(function admit(){
+  const root = $("#admit"), ans = $("#admitAnswer");
+  const items = $$(".snips li", root), btns = $$(".mode button", root);
+  const REL = { sup:"relevance 0.94", ok:"relevance 0.88", ant:"relevance 0.81" };
+  const ADM = { sup:"superseded", ok:"admitted", ant:"not true yet" };
+  function set(mode){
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    items.forEach(li => {
+      const k = li.dataset.k;
+      $(".tag", li).textContent = mode === "rel" ? REL[k] : ADM[k];
+      li.classList.toggle("out", mode === "adm" && k !== "ok");
+      li.classList.toggle("in", (mode === "adm" && k === "ok") || (mode === "rel" && k === "sup"));
+    });
+    ans.innerHTML = mode === "rel"
+      ? `Answer: <strong>Rahman</strong> <em>The top match, and out of date since 2025.</em>`
+      : `Answer: <strong>Chowdhury</strong> <em>Only the fact that’s true today is allowed in.</em>`;
+  }
+  btns.forEach(b => b.addEventListener("click", () => set(b.dataset.mode)));
+  set("rel");
+})();
+
+/* ---------- 8. Journey line fills as you scroll ---------- */
+(function journey(){
+  const tl = $("#timeline"), items = $$("li", tl);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.max(0, Math.min(1, (vh * .62 - r.top) / r.height));
+    tl.style.setProperty("--p", p);
+    items.forEach(li => li.classList.toggle("on", li.offsetTop <= p * tl.offsetHeight + 4));
+  };
+  window.addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* ---------- 9. Chapter rail ---------- */
+(function rail(){
+  const links = $$(".rail a");
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.dataset.for === e.target.id));
+  }), { rootMargin:"-45% 0px -50% 0px" });
+  $$("[data-chapter]").forEach(s => io.observe(s));
+})();
+
+/* ---------- 10. Riddle of the day ---------- */
+(function riddle(){
+  const q = $("#rq"), a = $("#ra"), rb = $("#raBtn"), nb = $("#rNext");
+  const start = new Date(new Date().getFullYear(), 0, 0);
+  let i = Math.floor((Date.now() - start) / 86400000) % RIDDLES.length;
+  const show = () => { q.textContent = RIDDLES[i][0]; a.textContent = ""; rb.textContent = "Reveal answer"; rb.setAttribute("aria-expanded","false"); };
+  rb.addEventListener("click", () => {
+    const open = rb.getAttribute("aria-expanded") === "true";
+    a.textContent = open ? "" : RIDDLES[i][1];
+    rb.textContent = open ? "Reveal answer" : "Hide answer";
+    rb.setAttribute("aria-expanded", String(!open));
+  });
+  nb.addEventListener("click", () => { i = (i + 1) % RIDDLES.length; show(); });
+  show();
+})();
+
+/* ---------- 11. Dhaka clock ---------- */
+(function clock(){
+  const el = $("#clock");
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone:"Asia/Dhaka", hour:"numeric", minute:"2-digit" });
+  const hourFmt = new Intl.DateTimeFormat("en-US", { timeZone:"Asia/Dhaka", hour:"numeric", hourCycle:"h23" });
+  const doing = h =>
+    h < 6  ? "probably asleep, or reading one more chapter" :
+    h < 10 ? "probably planning the day’s systems" :
+    h < 14 ? "probably mapping a workflow" :
+    h < 18 ? "probably deep in a meeting with domain experts" :
+    h < 21 ? "probably baking something" :
+             "probably building something of her own";
+  const tick = () => {
+    const h = parseInt(hourFmt.format(new Date()), 10);
+    el.textContent = `It’s ${fmt.format(new Date())} in Dhaka. Kainat is ${doing(h)}.`;
+  };
+  tick(); setInterval(tick, 30000);
+})();
+
+/* ---------- 12. Copy email ---------- */
+(function copy(){
+  const b = $("#copyEmail"), s = $("#copyStatus");
+  b.addEventListener("click", async () => {
+    const email = b.dataset.email;
+    try { await navigator.clipboard.writeText(email); b.textContent = "Email copied"; s.textContent = "Email address copied to clipboard."; }
+    catch { b.textContent = email; s.textContent = "Copy the email address shown on the button."; }
+    setTimeout(() => { b.textContent = "Copy my email"; }, 2400);
+  });
+})();
+</script>
+</body>
+</html>
